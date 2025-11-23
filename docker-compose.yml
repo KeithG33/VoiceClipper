@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  nginx-rtmp:
+    image: alfg/nginx-rtmp
+    container_name: voice_clipper_rtmp
+    restart: unless-stopped
+    ports:
+      - "1935:1935"
+      - "8080:80"
+    volumes:
+      - ./rtmp_server/nginx.conf:/opt/voiceclipper/nginx.conf:ro
+      - ./rtmp_server/stat.xsl:/usr/local/nginx/html/stat.xsl:ro
+    entrypoint:
+      - nginx
+      - -g
+      - daemon off;
+      - -c
+      - /opt/voiceclipper/nginx.conf
